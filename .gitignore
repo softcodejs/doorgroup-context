@@ -1,0 +1,7 @@
+# Framework artifacts (managed by /install — do not commit)
+.claude/settings.local.json
+.claude/skills/doctor
+.claude/skills/install
+.claude/skills/sync
+.claude/skills/wsync
+CLAUDE.md
