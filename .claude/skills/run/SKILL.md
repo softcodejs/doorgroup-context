@@ -50,7 +50,10 @@ Examina el valor activo (no comentado) de `baseAPIURL`:
 
 Después de la edición (o si no fue necesaria), el URL de la API es `https://localhost:7005`.
 
-> El archivo `environment.ts` está en `.gitignore`, por lo que este cambio **nunca se sube al repositorio**.
+> El archivo `environment.ts` está trackeado en git pero marcado con `skip-worktree`
+> (`git update-index --skip-worktree src/app/environments/environment.ts`), por lo que este
+> cambio local **nunca se sube al repositorio** — en el repo queda siempre la versión de prod.
+> Si git alguna vez vuelve a mostrar el archivo como modificado, re-aplicar ese comando.
 
 ---
 
@@ -126,4 +129,4 @@ Usa /stop para detener ambos procesos.
 - El Paso 3 (compilación Angular y .NET) se ejecuta en **paralelo** ya que son independientes.
 - El Paso 4 (inicio de servidores) solo se ejecuta si **ambas** compilaciones pasan sin errores.
 - `--host 0.0.0.0` es necesario en `ng serve` para que Angular escuche en IPv4 e IPv6. Sin esto, solo escucha en IPv6 (`::1`) y el browser no puede conectarse por `localhost`.
-- `environment.ts` está en `.gitignore` del repo `doorgroup-ui`: los cambios nunca se commitean.
+- `environment.ts` está marcado con `skip-worktree` en el repo `doorgroup-ui`: los cambios locales nunca se commitean y en el repo vive siempre la versión de prod.
